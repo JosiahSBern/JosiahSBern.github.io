@@ -44,6 +44,12 @@ button{font:inherit;color:inherit}
 .toggle::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--steel);transition:background .2s}
 .toggle[aria-pressed="true"]::before{background:var(--accent);box-shadow:0 0 8px rgba(165,107,255,.8)}
 .toggle:hover{border-color:var(--muted)}
+.resume-link{text-decoration:none;color:inherit;font-weight:600}
+.resume-link::before{display:none}
+.resume-link:hover{border-color:var(--accent)}
+.more{background:none;border:1px dashed var(--steel);border-radius:4px;padding:12px 18px;cursor:pointer;color:var(--muted);font-size:14px;text-align:left}
+.more:hover{border-color:var(--accent);color:var(--text)}
+.more[hidden]{display:none}
 
 /* Rail navigation */
 .railnav{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:var(--rail-h);z-index:10;background:linear-gradient(to top,var(--floor) 55%,rgba(12,10,17,0));padding:0 28px}

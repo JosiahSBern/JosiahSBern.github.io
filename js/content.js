@@ -13,24 +13,31 @@ const CATS = { robotics:"Robotics", embedded:"Embedded", gpu:"GPU & ML", softwar
 // Each project body shows: About (one sentence), My role, Highlight (the big win), Built with.
 // role and highlight are optional; leave one out and its row is skipped.
 // links: [{label:"Code", href:"https://github.com/..."}, {label:"Demo", href:"..."}]
-// media: {type:"img"|"video", src:"...", alt:"..."}
+// media: {type:"img"|"video", src:"...", alt:"...", poster:"cover image for videos"}
+// featured: true shows the project up top; the rest go under "More projects".
 const PROJECTS = [
-  { name:"Off-grid smart irrigation system", cat:"embedded",
+  { name:"Off-grid smart irrigation system", cat:"embedded", featured:true,
     summary:"Solar-powered irrigation, deployed on Governors Island",
     about:"A solar-powered, off-grid irrigation controller: a Raspberry Pi 4 drives solenoid valves through relay control logic, and a Flask web server lets growers monitor and run watering remotely.",
     role:"Led the end-to-end hardware development, from first prototype to field-ready deployment, as an Engineering Intern at Plantaer.",
     highlight:"Delivered as a $20K paying customer pilot on Governors Island, validating performance in a real outdoor environment.",
     tech:["Raspberry Pi 4","Python","Flask","Relay control","Solenoid valves","Solar power"],
-    media:{type:"video", src:"images/irrigation_system.mp4"},
+    media:{type:"video", src:"images/irrigation_system.mp4", poster:"images/irrigation_poster.jpg"},
     links:[]
   },
-  { name:"Natural-language pick and place", cat:"robotics",
+  { name:"Natural-language pick and place", cat:"robotics", featured:true,
     summary:"Tell a robot arm where the cube goes, and it goes there",
     about:"A robot arm with a wrist camera and suction gripper that finds a cube with computer vision, plans a collision-free path, and places it on a ring, in a box, or sideways into a wall shelf, all from spoken or typed commands.",
     role:"Built the computer vision on a three-person NYU ARC team at Viam's Code That Moves Hackathon: cube detection from color and depth, camera-to-arm calibration, and the camera sweep that finds the cube when it's out of view.",
     highlight:"Every route worked on the real workcell from plain-English commands, and the camera-sweep calibration predicted the cube's position to within 1 mm.",
     tech:["Viam","Python","xArm6","RealSense D435","Computer vision","Motion planning","Speech recognition"],
     links:[{label:"Code (team repo)", href:"https://github.com/Wafleem/viam-natural-lang-pick-place"}] },
+  { name:"NYU ARC controls", cat:"robotics", featured:true,
+    summary:"ROS 2 navigation for a competition robotics team",
+    about:"Navigation for NYU's combat robotics team, built on ROS 2, Nav2, and SLAM running on an NVIDIA Jetson.",
+    role:"Controls Subteam Member. I also keep the weekly engineering notebook of design iterations, test results, and next steps.",
+    highlight:"Getting the robots ready for the ARCC and RoboMaster North America competitions.",
+    tech:["ROS 2","Nav2","SLAM","NVIDIA Jetson","C++","Python"], links:[] },
   { name:"Emotionally intelligent robot tutor", cat:"robotics",
     summary:"Adaptive human-robot interaction for autistic children",
     about:"A ROS-based tutoring robot that combines speech, vision, and gesture recognition with SLAM so it can move around a room and adapt how it teaches to a child's emotional state.",
@@ -40,12 +47,6 @@ const PROJECTS = [
     links:[{label:"Code", href:"https://github.com/JosiahSBern/emotion-aware-robot-tutor"},
       {label:"Emotional TTS server", href:"https://github.com/JosiahSBern/emotional-TTS-server"},
       {label:"Poster",href:"images/BARS.pdf"}] },
-  { name:"NYU ARC controls", cat:"robotics",
-    summary:"ROS 2 navigation for a competition robotics team",
-    about:"Navigation for NYU's combat robotics team, built on ROS 2, Nav2, and SLAM running on an NVIDIA Jetson.",
-    role:"Controls Subteam Member. I also keep the weekly engineering notebook of design iterations, test results, and next steps.",
-    highlight:"Getting the robots ready for the ARCC and RoboMaster North America competitions.",
-    tech:["ROS 2","Nav2","SLAM","NVIDIA Jetson","C++","Python"], links:[] },
   { name:"RUKA", cat:"robotics",
     summary:"Dexterous hand that catches thrown objects",
     about:"A catching system for the RUKA dexterous hand mounted on a UR5e arm.",

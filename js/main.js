@@ -17,13 +17,13 @@ $("#filters").innerHTML = [["all","All"],...Object.entries(CATS).filter(([k])=>P
   .map(([k,v],i)=>`<button class="filter" type="button" data-filter="${k}" aria-pressed="${i===0}">${v}</button>`).join("");
 
 $("#projectList").innerHTML = PROJECTS.map((p,i)=>`
-<article class="fixture" data-cat="${p.cat}">
+<article class="fixture${p.featured ? " featured" : ""}" data-cat="${p.cat}">
   <h3 class="fixture-title"><button type="button" class="fixture-btn" aria-expanded="false" aria-controls="pb-${i}">
     <span class="fx-name">${esc(p.name)}</span><span class="fx-cat">${esc(CATS[p.cat])}</span><span class="fx-sum">${esc(p.summary)}</span>
   </button></h3>
   <div class="fixture-body" id="pb-${i}" hidden>
     ${p.media ? `<figure class="media">${p.media.type==="video"
-      ? `<video src="${esc(p.media.src)}" controls preload="none" playsinline></video>`
+      ? `<video src="${esc(p.media.src)}"${p.media.poster ? ` poster="${esc(p.media.poster)}"` : ""} controls preload="${p.media.poster ? "none" : "metadata"}" playsinline></video>`
       : `<img src="${esc(p.media.src)}" alt="${esc(p.media.alt||"")}" loading="lazy">`}</figure>` : ""}
     <dl class="spec">
       ${[["About",p.about],["My role",p.role],["Highlight",p.highlight]].filter(([,v])=>v)
@@ -32,7 +32,7 @@ $("#projectList").innerHTML = PROJECTS.map((p,i)=>`
     </dl>
     ${p.links && p.links.length ? `<p class="links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
   </div>
-</article>`).join("");
+</article>`).join("") + (PROJECTS.some(p=>!p.featured) ? `<button type="button" class="more" id="moreProjects" aria-expanded="false">More projects (${PROJECTS.filter(p=>!p.featured).length})</button>` : "");
 
 $("#timeline").innerHTML = EXPERIENCE.map((e,i)=>`
 <li class="tl${e.now?" now":""}">
@@ -61,6 +61,7 @@ let travelOn = !rm.matches;
 let robot = null;
 let current = indexFromHash();
 let busy = false, queued = null;
+const TRAVEL_SPEED = 2.4; // how much faster than real time the arm moves between stops
 window.__timeScale = 1;
 
 function indexFromHash(){ const i = STATIONS.findIndex(s => "#"+s.id === location.hash); return i < 0 ? 0 : i; }
@@ -110,12 +111,13 @@ function placeCarriage(p){
 
 async function goTo(i, {push=true} = {}){
   if (i < 0 || i >= STATIONS.length) return;
-  if (busy){ queued = i; window.__timeScale = 2.6; return; }
+  if (busy){ queued = i; window.__timeScale = TRAVEL_SPEED * 1.6; return; }
   if (i === current){ showPanel(i, true); return; }
   if (push) history.pushState(null, "", "#"+STATIONS[i].id);
   busy = true; setNav(i); collapseAll();
   const from = current;
   if (robot && travelOn){
+    window.__timeScale = TRAVEL_SPEED;
     await robot.transport(from, i, STATIONS[i].label);
   } else {
     if (robot) robot.snapTo(i);
@@ -147,9 +149,24 @@ document.addEventListener("keydown", e => {
 $("#filters").addEventListener("click", e => {
   const b = e.target.closest(".filter"); if (!b) return;
   $$(".filter").forEach(f => f.setAttribute("aria-pressed", String(f===b)));
-  const k = b.dataset.filter;
-  $$(".fixture").forEach(a => { a.hidden = !(k==="all" || a.dataset.cat===k); });
+  applyFilter(b.dataset.filter);
 });
+/* "All" shows the featured projects first; the rest sit behind "More projects".
+   Picking a category shows everything in it. */
+let showMore = false;
+function applyFilter(k){
+  const more = $("#moreProjects");
+  $$(".fixture").forEach(a => {
+    const inCat = k==="all" || a.dataset.cat===k;
+    a.hidden = !inCat || (k==="all" && !showMore && !a.classList.contains("featured"));
+  });
+  if (more){ more.hidden = k!=="all" || showMore; more.setAttribute("aria-expanded", String(showMore)); }
+}
+$("#projectList").addEventListener("click", e => {
+  if (!e.target.closest("#moreProjects")) return;
+  showMore = true; applyFilter("all");
+});
+applyFilter("all");
 function toggleItem(btn, itemSel){
   const item = btn.closest(itemSel);
   const open = btn.getAttribute("aria-expanded") !== "true";

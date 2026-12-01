@@ -240,7 +240,7 @@ function buildRobot(THREE, App){
     setTimeout(() => { if (!oldEl.classList.contains("is-active") || oldEl.classList.contains("dropping")) hidePanel(from); }, 820);
 
     // 3. Ride the rail to the next station; the next page rises into reach
-    const tdur = 1.2 + .28*Math.abs(to - from);
+    const tdur = 1.2 + .12*Math.abs(to - from); // far stops cost little extra time
     const hB = tabCenter(newEl);
     const start = mobile ? {dx:.2*W, dy:.16*Hh, r:5} : {dx:-.03*W, dy:.32*Hh, r:-6};
     const pS = screenTo3D(hB.x + start.dx, hB.y + start.dy), aS = approach(pS);
