@@ -72,7 +72,7 @@ $("#quick").innerHTML = `<div class="q-wrap">
   <header class="q-intro">
     <p class="eyebrow"><span class="live" aria-hidden="true"></span>ECE @ NYU Tandon &middot; Brooklyn, NY</p>
     <h1 class="q-name" id="q-name" tabindex="-1">${esc(PROFILE.name)}</h1>
-    <p class="hero-role">I build robots end to end: <span class="hl-text">circuits, control code, and the software that decides what they do next.</span></p>
+    ${$(".station-home .hero-role").outerHTML}
     ${$(".station-home .stats").outerHTML}
     ${$(".station-home .quicklinks").outerHTML.replace('class="quicklinks"','class="quicklinks q-links-top"').replace("<a ", `<a href="${esc(PROFILE.resume)}" target="_blank" rel="noopener">Resume (PDF)</a><a `)}
     <p class="q-tourhint"><button type="button" class="textbtn" data-view="tour">Take the robot tour instead</button></p>
@@ -193,7 +193,7 @@ async function goTo(i, {push=true} = {}){
 
 document.addEventListener("click", e => {
   const vb = e.target.closest("[data-view]");
-  if (vb){ setView(vb.dataset.view); return; }
+  if (vb){ setView(vb.dataset.view, {animate:true}); return; }
   const g = e.target.closest("[data-goto]");
   if (!g) return;
   e.preventDefault();
@@ -280,7 +280,17 @@ const clipObserver = "IntersectionObserver" in window ? new IntersectionObserver
 }), {root: quickEl, threshold: .4}) : null;
 $$("video[data-autoplay]", quickEl).forEach(v => { if (clipObserver && !reduceMotion.matches) clipObserver.observe(v); else v.controls = true; });
 
-function setView(v, {push=true} = {}){
+let grabber = null;
+function setView(v, opts = {}){
+  if (v === view) return;
+  // A click: the robot reaches in and drags the slider, then the view changes.
+  if (opts.animate && grabber && !reduceMotion.matches && !document.documentElement.classList.contains("motion-off")){
+    grabber.run(v === "quick", () => applyView(v, opts));
+    return;
+  }
+  applyView(v, opts);
+}
+function applyView(v, {push=true} = {}){
   if (v === view) return;
   if (busy && v === "quick") { queued = null; }
   view = v;
@@ -290,6 +300,7 @@ function setView(v, {push=true} = {}){
   $("#panels").inert = quick; $(".railnav").inert = quick;
   $$(".viewswitch [data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
   if (robot) robot.setPaused(quick);
+  if (!quick) loadRobot();
   try { localStorage.setItem("view", v); } catch(e){}
   if (quick){
     collapseAll();
@@ -315,9 +326,10 @@ setStatus("Now at " + STATIONS[current].label);
 requestAnimationFrame(() => { measureRail(); placeCarriage(current); });
 {
   let saved = null; try { saved = localStorage.getItem("view"); } catch(e){}
-  // Phones open in Quick view by default (the tour is cramped on a small screen); a saved choice or a section link wins.
-  const phone = matchMedia("(max-width:820px)").matches;
-  if (location.hash === "#quick" || (!location.hash && (saved === "quick" || (!saved && phone)))) setView("quick", {push:false});
+  // Quick view is the default; a saved "tour" choice or a link to a section opens the robot tour.
+  if (location.hash === "#quick" || (!location.hash && saved !== "tour")) applyView("quick", {push:false});
+  else loadRobot();
+  if (window.makeGrabber) grabber = makeGrabber($(".viewswitch"), $(".vs-thumb"));
 }
 window.addEventListener("resize", () => { measureRail(); placeCarriage(robot ? robot.railPos() : current); });
 
@@ -335,17 +347,22 @@ function hasWebGL(){
 }
 function fallback(){ document.documentElement.classList.add("no-3d"); }
 
-if (!hasWebGL()) { fallback(); return; }
-const sc = document.createElement("script");
-sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-sc.async = true;
-sc.onload = () => {
-  const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]) : Promise.resolve();
-  ready.then(() => {
-    try { robot = buildRobot(window.THREE, App); document.documentElement.classList.add("robot-on"); robot.setPaused(view === "quick"); }
-    catch(err){ console.error(err); fallback(); }
-  });
-};
-sc.onerror = fallback;
-document.head.appendChild(sc);
+/* Three.js (~600 KB) loads only once someone opens the tour, so Quick view stays light. */
+function loadRobot(){
+  if (loadRobot.started) return;
+  loadRobot.started = true;
+  if (!hasWebGL()) { fallback(); return; }
+  const sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  sc.async = true;
+  sc.onload = () => {
+    const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]) : Promise.resolve();
+    ready.then(() => {
+      try { robot = buildRobot(window.THREE, App); document.documentElement.classList.add("robot-on"); robot.setPaused(view === "quick"); }
+      catch(err){ console.error(err); fallback(); }
+    });
+  };
+  sc.onerror = fallback;
+  document.head.appendChild(sc);
+}
 })();
