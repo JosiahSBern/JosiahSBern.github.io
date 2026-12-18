@@ -1,6 +1,6 @@
 /* content.js: projects, experience, and skills here */
 const PROFILE = {
-  name: "Josiah St. Bernard",
+  name: "Josiah Bernard",
   role: "Robotics, Embedded Systems & Software Developer",
   email: "josiahrbernard@gmail.com",
   github: "https://github.com/JosiahSBern",

@@ -79,11 +79,11 @@ $("#quick").innerHTML = `<div class="q-wrap">
   </header>
   <section class="q-sec" aria-labelledby="q-projects">
     <h2 id="q-projects">Projects</h2>
-    <ol class="q-list">${PROJECTS.map(p=>`
-      <li class="q-item">
+    <ol class="q-list">${PROJECTS.map((p,i)=>`
+      <li class="q-item" style="--i:${Math.min(i,8)}">
         <div class="q-clip">${clipFor(p)}</div>
         <div class="q-text">
-          <h3>${p.slug ? `<a class="q-title" href="project.html?p=${esc(p.slug)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
+          <h3>${p.slug ? `<a class="q-title" href="project.html?p=${esc(p.slug)}" style="view-transition-name:pp-${esc(p.slug)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
           <p class="q-meta">${esc(CATS[p.cat])}${p.featured ? ' &middot; <span class="q-feat">Featured</span>' : ""}</p>
           <p class="q-result">${esc(p.result || p.summary)}</p>
           ${p.status ? `<p class="q-status">${esc(p.status)}</p>` : ""}
@@ -302,6 +302,7 @@ function setView(v, {push=true} = {}){
     $$("video", quickEl).forEach(x => x.pause());
     if (push) history.pushState(null, "", "#"+STATIONS[current].id);
     showPanel(current, true);
+    ["#stage","#panels",".railnav"].forEach(sel => { const el = $(sel); el.classList.remove("view-in"); void el.offsetWidth; el.classList.add("view-in"); });
     requestAnimationFrame(() => { measureRail(); placeCarriage(current); });
     announceEl.textContent = "Robot tour, now at " + STATIONS[current].label;
   }
@@ -314,7 +315,9 @@ setStatus("Now at " + STATIONS[current].label);
 requestAnimationFrame(() => { measureRail(); placeCarriage(current); });
 {
   let saved = null; try { saved = localStorage.getItem("view"); } catch(e){}
-  if (location.hash === "#quick" || (!location.hash && saved === "quick")) setView("quick", {push:false});
+  // Phones open in Quick view by default (the tour is cramped on a small screen); a saved choice or a section link wins.
+  const phone = matchMedia("(max-width:820px)").matches;
+  if (location.hash === "#quick" || (!location.hash && (saved === "quick" || (!saved && phone)))) setView("quick", {push:false});
 }
 window.addEventListener("resize", () => { measureRail(); placeCarriage(robot ? robot.railPos() : current); });
 

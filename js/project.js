@@ -28,7 +28,7 @@ const media = m && m.type === "video"
 
 root.innerHTML = `<article class="pp-wrap">
   <p class="station-id">Project ${String(i+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")} · ${esc(CATS[p.cat])}</p>
-  <h1 class="pp-title" tabindex="-1">${esc(p.name)}</h1>
+  <h1 class="pp-title" tabindex="-1" style="view-transition-name:pp-${esc(p.slug)}">${esc(p.name)}</h1>
   <p class="pp-sub">${esc(p.summary)}</p>
   ${(p.links||[]).length ? `<p class="q-actions pp-links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
   <figure class="pp-media">${media}${m && m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>
@@ -44,4 +44,5 @@ root.innerHTML = `<article class="pp-wrap">
   </nav>
   <p class="pp-back"><a href="index.html#quick">All projects</a> · <a href="index.html#projects">Robot tour</a> · <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>
 </article>`;
+root.querySelectorAll(".pp-wrap > *").forEach((el, k) => el.style.setProperty("--i", Math.min(k, 8)));
 })();
