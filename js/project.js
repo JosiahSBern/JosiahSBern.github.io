@@ -22,7 +22,7 @@ const desc = document.querySelector('meta[name="description"]');
 if (desc) desc.setAttribute("content", `${p.summary}. ${p.result || ""}`.trim());
 
 const media = m && m.type === "video"
-  ? `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} controls playsinline preload="${m.loop ? "metadata" : "none"}"${m.loop ? " muted loop" : ""}></video>`
+  ? `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} controls muted playsinline preload="${m.loop ? "metadata" : "none"}"${m.loop ? " loop" : ""}></video>`
   : m ? `<img src="${esc(m.src)}" alt="${esc(m.alt||"")}">`
   : `<div class="pp-art">${window.projectArt ? projectArt(p) : ""}</div>`;
 

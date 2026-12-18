@@ -7,7 +7,7 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/josiah-st-bernard",
   resume: "resume.pdf",
   // the hero types these out one after another: "I am a ___"
-  roles: ["robotics engineer", "embedded systems developer", "controls programmer", "CUDA and AI builder", "ECE student at NYU Tandon"]
+  roles: ["robotics engineer", "robotics researcher", "electrical engineer", "embedded systems developer", "navigation specialist", "controls programmer", "software developer", "CUDA builder", "ECE student at NYU Tandon"]
 };
 
 const CATS = { robotics:"Robotics", embedded:"Embedded", gpu:"GPU & ML", software:"Software" };
@@ -158,6 +158,7 @@ const PROJECTS = [
   { name:"MediLens", cat:"software",
     summary:"Scan a pill label, get a plain-English explanation",
     result:"Working FastAPI backend: OCR plus an agent that pulls openFDA data",
+    cover:{src:"images/medilens_rx.jpg", alt:"A handwritten prescription, the kind of photo MediLens reads"},
     bullets:["PaddleOCR reads photos of prescriptions and medication labels", "A LangGraph agent running Gemini pulls official drug data from the openFDA API and answers follow-up questions", "The FastAPI backend is fully working; the React front end is built but not yet wired to it", "One of five contributors"],
     art:"ocr",
     about:"An AI assistant that reads photos of prescriptions and medication labels and explains their uses, side effects, and warnings in plain language.",

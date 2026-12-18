@@ -18,7 +18,7 @@ const visualFor = (p, {crop = true} = {}) => {
   const cropAttr = crop && t ? ` class="cropped" style="width:${(t.srcW/t.w*100).toFixed(2)}%;left:${(-t.x/t.w*100).toFixed(2)}%;top:${(-t.y/(t.w*10/16)*100).toFixed(2)}%"` : "";
   if (m && m.type === "video") return m.loop
     ? `<video${cropAttr} src="${esc(m.src)}" poster="${esc(m.poster||"")}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(m.caption||p.name)}"></video>`
-    : `<video src="${esc(m.src)}" poster="${esc(m.poster||"")}" controls playsinline preload="none" aria-label="${esc(m.caption||p.name)}"></video>`;
+    : `<video src="${esc(m.src)}" poster="${esc(m.poster||"")}" controls muted playsinline preload="none" aria-label="${esc(m.caption||p.name)}"></video>`;
   if (m) return `<img src="${esc(m.src)}" alt="${esc(m.alt||"")}" loading="lazy">`;
   return window.projectArt ? projectArt(p) : "";
 };
@@ -93,7 +93,7 @@ $("#bins").innerHTML = SKILLS.map((b, i) => `<div class="skill card reveal" styl
     <ul class="ics">${b.items.map(s=>`<li class="ic">${esc(s)}</li>`).join("")}</ul>
   </div>`).join("");
 
-/* Contact block (bottom of Home and in the Contact tab): email, a row of logos, "Made by", and a (c) line */
+/* Contact block (bottom of Home): email, a row of logos, and a (c) line */
 const LOGOS = [
   ["GitHub", PROFILE.github, '<svg class="logo-gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>'],
   ["LinkedIn", PROFILE.linkedin, '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6v8.2H4.4V9.6zm.2-2.5c0 .8-.6 1.4-1.6 1.4S4.2 7.9 4.2 7.1s.6-1.4 1.5-1.4 1.6.6 1.6 1.4M19.8 13v4.8h-2.7v-4.5c0-1.1-.4-1.9-1.4-1.9-.8 0-1.2.5-1.4 1-.1.2-.1.4-.1.7v4.7H11.5V9.6h2.7v1.2c.4-.6 1-1.4 2.4-1.4 1.8 0 3.2 1.2 3.2 3.6"/></svg>'],
@@ -103,7 +103,6 @@ const LOGOS = [
 const contactHTML = `
   <p><a class="contact-email" href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>
   <div class="logos">${LOGOS.map(([label, href, icon]) => `<a href="${esc(href)}"${linkAttrs(href)} aria-label="${label}" title="${label}">${icon}</a>`).join("")}</div>
-  <p class="made">Made by <span aria-hidden="true">🤖</span> <a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">${esc(PROFILE.name)}</a></p>
   <p class="rights">&copy; 2026 ${esc(PROFILE.name)}. Photos, videos, and written content: all rights reserved.</p>`;
 $$("[data-contact]").forEach(el => { el.innerHTML = contactHTML; });
 
