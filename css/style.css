@@ -43,6 +43,8 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .tabs{position:relative;display:flex;gap:2px;margin-left:auto;padding:3px;border:1px solid var(--steel);border-radius:999px;background:rgba(23,18,31,.7)}
 .tabs a{position:relative;z-index:1;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color var(--dur) var(--ease)}
 .tabs a:hover{color:var(--text)}
+.tab-home{display:inline-flex;align-items:center;gap:6px}
+.tab-home svg{flex:none;margin-top:-1px}
 .tabs a[aria-current="page"]{color:#fff}
 .pp .tabs a[aria-current="page"]{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 0 14px rgba(124,58,237,.55)}
 .tab-ind{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 0 14px rgba(124,58,237,.55);opacity:0;pointer-events:none}
@@ -206,7 +208,7 @@ main{flex:1;width:100%;max-width:calc(var(--wrap) + 40px);margin:0 auto;padding:
 html.has-scrollbot{scrollbar-width:none}
 html.has-scrollbot::-webkit-scrollbar{display:none}
 .sb-track{position:fixed;z-index:24;right:16px;top:calc(var(--head-h) + env(safe-area-inset-top,0px) + 14px);bottom:16px;width:8px;border-radius:999px;background:rgba(59,49,82,.45)}
-.sb-track.off,.scrollbot.off{display:none}
+.sb-track.off,.scrollbot.off{visibility:hidden}   /* not display:none, so the track keeps its size for measuring */
 .sb-thumb{position:absolute;left:0;right:0;top:0;border-radius:999px;background:linear-gradient(180deg,#a78bfa,#6d28d9);box-shadow:0 0 12px rgba(124,58,237,.6);cursor:grab;touch-action:none}
 .sb-dragging .sb-thumb{cursor:grabbing}
 .sb-dragging{user-select:none}
@@ -265,7 +267,8 @@ html.has-scrollbot::-webkit-scrollbar{display:none}
 }
 @media (max-width:480px){
   .tabs{justify-content:space-between;gap:0}
-  .tabs a{padding:6px 8px;font-size:13px}
+  .tabs a{padding:6px 7px;font-size:12.5px}
+  .tab-home .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* icon only on phones; still read aloud as "Home" */
   .pp-nav{grid-template-columns:1fr}
   .pp-nav a:last-child{text-align:left}
   .pp-tldr{grid-template-columns:1fr}
