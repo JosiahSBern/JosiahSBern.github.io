@@ -19,7 +19,7 @@ $("#filters").innerHTML = [["all","All"],...Object.entries(CATS).filter(([k])=>P
 $("#projectList").innerHTML = PROJECTS.map((p,i)=>`
 <article class="fixture${p.featured ? " featured" : ""}" data-cat="${p.cat}">
   <h3 class="fixture-title"><button type="button" class="fixture-btn" aria-expanded="false" aria-controls="pb-${i}">
-    <span class="fx-name">${esc(p.name)}</span><span class="fx-cat">${esc(CATS[p.cat])}</span><span class="fx-sum">${esc(p.summary)}</span>
+    <span class="fx-name">${esc(p.name)}</span><span class="fx-cat">${esc(CATS[p.cat])}<i class="chev" aria-hidden="true"></i></span><span class="fx-sum">${esc(p.summary)}</span>
   </button></h3>
   <div class="fixture-body" id="pb-${i}" hidden>
     ${p.media ? `<figure class="media">${p.media.type==="video"
@@ -34,13 +34,19 @@ $("#projectList").innerHTML = PROJECTS.map((p,i)=>`
   </div>
 </article>`).join("") + (PROJECTS.some(p=>!p.featured) ? `<button type="button" class="more" id="moreProjects" aria-expanded="false">More projects (${PROJECTS.filter(p=>!p.featured).length})</button>` : "");
 
-$("#timeline").innerHTML = EXPERIENCE.map((e,i)=>`
+$("#timeline").innerHTML = EXPERIENCE.map(e=>`
 <li class="tl${e.now?" now":""}">
-  <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tb-${i}">
-    <span class="tl-org">${esc(e.org)}</span><span class="tl-when">${esc(e.when)}</span><span class="tl-role">${esc(e.role)}</span>
-  </button>
-  <div class="tl-body" id="tb-${i}" hidden><p>${esc(e.body)}</p></div>
+  <div class="tl-head">
+    <h3 class="tl-org">${esc(e.org)}${e.now ? ' <span class="now-badge">Now</span>' : ""}</h3><span class="tl-when">${esc(e.when)}</span><span class="tl-role">${esc(e.role)}</span>
+  </div>
+  <p class="tl-body">${esc(e.body)}</p>
 </li>`).join("");
+
+/* HUD label on each panel: "Station 02 / 06" */
+STATIONS.forEach((s,i) => {
+  const h = document.querySelector(`#${s.id} .scroll > h1, #${s.id} .scroll > h2`);
+  if (h && i > 0) h.insertAdjacentHTML("beforebegin", `<p class="station-id" aria-hidden="true">Station ${String(i+1).padStart(2,"0")} / ${String(STATIONS.length).padStart(2,"0")}</p>`);
+});
 
 $("#bins").innerHTML = SKILLS.map(b=>`<button type="button" class="bin" aria-pressed="false"><span class="bin-name">${esc(b.name)}</span><span class="ics">${b.items.map(s=>`<span class="ic">${esc(s)}</span>`).join("")}</span></button>`).join("");
 
@@ -182,7 +188,12 @@ function toggleItem(btn, itemSel){
   } else if (robot) robot.clearPoint();
 }
 $("#projectList").addEventListener("click", e => { const b = e.target.closest(".fixture-btn"); if (b) toggleItem(b, ".fixture"); });
-$("#timeline").addEventListener("click", e => { const b = e.target.closest(".tl-btn"); if (b) toggleItem(b, ".tl"); });
+function pointHover(listSel, itemSel){
+  let last = null;
+  $(listSel).addEventListener("pointerover", e => { const c = e.target.closest(itemSel); if (c && c !== last && robot && e.pointerType === "mouse"){ last = c; robot.pointAt(c); } });
+  $(listSel).addEventListener("pointerleave", () => { last = null; });
+}
+pointHover("#timeline", ".tl");
 $("#bins").addEventListener("click", e => {
   const b = e.target.closest(".bin"); if (!b) return;
   const on = b.getAttribute("aria-pressed") !== "true";
@@ -190,11 +201,11 @@ $("#bins").addEventListener("click", e => {
   b.setAttribute("aria-pressed", String(on));
   if (robot) on ? robot.pointAt(b) : robot.clearPoint();
 });
-$("#controls").addEventListener("pointerover", e => { const c = e.target.closest(".ctl"); if (c && robot && e.pointerType === "mouse") robot.pointAt(c); });
+pointHover("#controls", ".ctl");
 $("#controls").addEventListener("focusin", e => { const c = e.target.closest(".ctl"); if (c && robot) robot.pointAt(c); });
 function collapseAll(){
   $$("[aria-expanded='true']").forEach(b => { b.setAttribute("aria-expanded","false"); const p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.hidden = true; });
-  $$(".fixture.open,.tl.open").forEach(x => x.classList.remove("open"));
+  $$(".fixture.open").forEach(x => x.classList.remove("open"));
   $$(".bin").forEach(x => x.setAttribute("aria-pressed","false"));
   if (robot) robot.clearPoint();
 }
