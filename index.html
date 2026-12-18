@@ -16,6 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a11'/%3E%3Cpath d='M6 26h20M10 26v-6l6-8 7 3M16 12l-2-6h5' fill='none' stroke='%239b6ef2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,15 +37,13 @@
 
 <main id="main">
   <section class="tab-panel" id="tab-home" data-tab="home" aria-labelledby="h-home">
+    <div class="doodles" data-doodles="hero" aria-hidden="true"></div>
     <div class="hero">
       <p class="eyebrow"><span class="live" aria-hidden="true"></span>ECE @ NYU Tandon &middot; Brooklyn, NY</p>
+      <p class="hero-hi">Hi, I'm</p>
       <h1 class="hero-name" id="h-home" tabindex="-1">Josiah Bernard</h1>
+      <p class="hero-type">I am a <span class="typed" id="typed">robotics engineer</span><span class="caret" aria-hidden="true">_</span></p>
       <p class="hero-role">I build robots, electronics, and software end to end: <span class="hl-text">circuit boards and embedded control, AI and GPU code, and the apps people actually use.</span></p>
-      <ul class="stats" aria-label="Highlights">
-        <li><b>$20K</b><span>off-grid irrigation pilot, deployed outdoors on Governors Island</span></li>
-        <li><b>1&nbsp;mm</b><span>vision calibration accuracy on a real xArm6 workcell</span></li>
-        <li><b>50%+</b><span>more accurate answers from my RAG tutoring pipeline</span></li>
-      </ul>
       <div class="hero-actions">
         <a class="cta" href="#projects">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M7 20v-4l4-6 5 2M11 10l-1-5h4"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg>
@@ -54,11 +53,19 @@
       </div>
       <p class="quicklinks"><a href="https://github.com/JosiahSBern" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/josiah-st-bernard" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:josiahrbernard@gmail.com">josiahrbernard@gmail.com</a></p>
     </div>
-    <div class="sec-head"><h2>Featured projects</h2><a class="more-link" href="#projects">All projects →</a></div>
-    <ol class="q-list" id="featuredList"></ol>
+    <div class="sec-head"><h2>Featured work</h2><a class="more-link" href="#projects">All projects →</a></div>
+    <div id="featured"></div>
+
+    <div class="home-contact tab-contact" id="contact-section">
+      <h2 tabindex="-1">Contact</h2>
+      <p class="contact-lead">Robotics, embedded systems, AI, or an internship: I'm always happy to hear about it.</p>
+      <p class="contact-copy">Send me a note about a build, a research project, or a team that needs someone who can wire the board and write the code that runs on it.</p>
+      <div class="contact-block" data-contact></div>
+    </div>
   </section>
 
   <section class="tab-panel" id="tab-about" data-tab="about" aria-labelledby="h-about" hidden>
+    <div class="doodles" data-doodles="side" aria-hidden="true"></div>
     <p class="sec-id">About</p>
     <h2 id="h-about" tabindex="-1">I care about code that leaves the screen</h2>
     <div class="prose">
@@ -75,14 +82,16 @@
   </section>
 
   <section class="tab-panel" id="tab-projects" data-tab="projects" aria-labelledby="h-projects" hidden>
+    <div class="doodles" data-doodles="side" aria-hidden="true"></div>
     <p class="sec-id">Projects</p>
     <h2 id="h-projects" tabindex="-1">Things I've built</h2>
-    <p class="lede">From field-deployed hardware to simulation, GPU code, and AI apps. Featured work comes first; each one has its own page.</p>
+    <p class="lede">From field-deployed hardware to simulation, GPU code, and AI apps. Featured work comes first, and those three have their own pages.</p>
     <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
-    <ol class="q-list" id="projectList"></ol>
+    <div class="pgrid" id="projectGrid"></div>
   </section>
 
   <section class="tab-panel" id="tab-experience" data-tab="experience" aria-labelledby="h-experience" hidden>
+    <div class="doodles" data-doodles="side" aria-hidden="true"></div>
     <p class="sec-id">Experience</p>
     <h2 id="h-experience" tabindex="-1">Teams, research, and school</h2>
     <p class="lede">Most recent first.</p>
@@ -90,27 +99,20 @@
   </section>
 
   <section class="tab-panel" id="tab-skills" data-tab="skills" aria-labelledby="h-skills" hidden>
+    <div class="doodles" data-doodles="side" aria-hidden="true"></div>
     <p class="sec-id">Skills</p>
     <h2 id="h-skills" tabindex="-1">What I reach for</h2>
     <p class="lede">Grouped by where it sits in a build, from the circuit up to the app.</p>
-    <div class="bins" id="bins"></div>
+    <div class="skillgrid" id="bins"></div>
   </section>
 
-  <section class="tab-panel" id="tab-contact" data-tab="contact" aria-labelledby="h-contact" hidden>
-    <p class="sec-id">Contact</p>
-    <h2 id="h-contact" tabindex="-1">Let's talk about a build</h2>
-    <p class="lede">I'm always happy to talk about an internship, a research project, or something you're making.</p>
-    <div class="controls" id="controls"></div>
-  </section>
 </main>
 
-<footer class="foot">
-  <span>&copy; 2026 Josiah Bernard</span>
-  <span class="foot-note">On a wide screen, a robot holds this page's scrollbar.</span>
-</footer>
 
 <div class="sr-only" aria-live="polite" id="announce"></div>
 <script src="js/content.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/site.js" defer></script>
 <script src="js/scrollbot.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>

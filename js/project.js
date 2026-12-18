@@ -15,7 +15,7 @@ if (i < 0){
   return;
 }
 
-const p = pages[i], m = p.media;
+const p = pages[i], m = p.media || (p.cover ? {type: "img", src: p.cover.src, alt: p.cover.alt} : null);
 const prev = pages[(i - 1 + pages.length) % pages.length], next = pages[(i + 1) % pages.length];
 document.title = `${p.name} | ${PROFILE.name}`;
 const desc = document.querySelector('meta[name="description"]');
@@ -24,17 +24,19 @@ if (desc) desc.setAttribute("content", `${p.summary}. ${p.result || ""}`.trim())
 const media = m && m.type === "video"
   ? `<video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} controls playsinline preload="${m.loop ? "metadata" : "none"}"${m.loop ? " muted loop" : ""}></video>`
   : m ? `<img src="${esc(m.src)}" alt="${esc(m.alt||"")}">`
-  : `<div class="q-ph pp-ph" aria-hidden="true"><span>${esc(CATS[p.cat])}</span><b>${esc(p.tech.slice(0,3).join(" · "))}</b></div>`;
+  : `<div class="pp-art">${window.projectArt ? projectArt(p) : ""}</div>`;
 
 root.innerHTML = `<article class="pp-wrap">
-  <p class="station-id">Project ${String(i+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")} · ${esc(CATS[p.cat])}</p>
+  <p class="sec-id">Project ${String(i+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")} · ${esc(CATS[p.cat])}</p>
   <h1 class="pp-title" tabindex="-1">${esc(p.name)}</h1>
   <p class="pp-sub">${esc(p.summary)}</p>
   ${(p.links||[]).length ? `<p class="q-actions pp-links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
   <figure class="pp-media">${media}${m && m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>
+  ${(p.gallery||[]).length ? `<div class="pp-gallery">${p.gallery.filter(g => g.src !== (m && m.src)).map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>` : ""}
   <div class="pp-tldr"><span>Result</span><p>${esc(p.result || p.highlight || p.summary)}</p></div>
   ${p.status ? `<p class="pp-status"><b>Status.</b> ${esc(p.status)}</p>` : ""}
   <section class="pp-sec"><h2>What it is</h2><p>${esc(p.about)}</p></section>
+  ${(p.bullets||[]).length ? `<section class="pp-sec"><h2>Highlights</h2><ul class="bul">${p.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></section>` : ""}
   ${p.role ? `<section class="pp-sec"><h2>What I built</h2><p>${esc(p.role)}</p></section>` : ""}
   ${p.highlight ? `<section class="pp-sec"><h2>Outcome</h2><p>${esc(p.highlight)}</p></section>` : ""}
   <section class="pp-sec"><h2>Built with</h2><ul class="tags">${p.tech.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
