@@ -15,108 +15,102 @@
 <meta name="theme-color" content="#0c0a11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a11'/%3E%3Cpath d='M6 26h20M10 26v-6l6-8 7 3M16 12l-2-6h5' fill='none' stroke='%239b6ef2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="skip" href="#panels">Skip to content</a>
-<div id="stage" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#home" data-goto="0"><b>Josiah Bernard</b><span>Robotics, Embedded Systems &amp; Software Developer</span></a>
-  <div class="toggles">
-    <div class="viewswitch" role="group" aria-label="Choose a view">
-      <span class="vs-thumb" aria-hidden="true"></span>
-      <button type="button" data-view="tour" aria-pressed="true">Tour</button>
-      <button type="button" data-view="quick" aria-pressed="false">Quick<span class="lg"> view</span></button>
-    </div>
-    <a class="toggle resume-link" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <button class="toggle" id="travelToggle" type="button" aria-pressed="true" title="Turn off to switch pages instantly"><span>Robot<span class="lg"> animation</span></span></button>
-  </div>
+  <a class="brand" href="#home"><b>Josiah Bernard</b><span>Robotics, Embedded Systems &amp; Software</span></a>
+  <nav class="tabs" aria-label="Sections">
+    <span class="tab-ind" aria-hidden="true"></span>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="pill" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
 </header>
 
-<p class="status" id="status" aria-hidden="true">Now at Home</p>
-<div class="telemetry" aria-hidden="true">
-  <span>J1 <b id="j0">0.0°</b></span><span>J2 <b id="j1">0.0°</b></span><span>J3 <b id="j2">0.0°</b></span><span>J4 <b id="j3">0.0°</b></span><span>J5 <b id="j4">0.0°</b></span>
-  <span class="wide"><span>Rail <b id="railPos">0.00 m</b></span><span>Gripper <b id="gripState">Closed</b></span></span>
-</div>
-<div class="sr-only" aria-live="polite" id="announce"></div>
-<svg class="laser" id="laser" aria-hidden="true"><line id="laserLine" x1="0" y1="0" x2="0" y2="0"/><circle id="laserDot" r="4" cx="0" cy="0"/></svg>
-
-<main class="panels" id="panels">
-  <section class="station station-home" id="home" aria-labelledby="h-home"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
-    <p class="eyebrow"><span class="live" aria-hidden="true"></span>ECE @ NYU Tandon &middot; Brooklyn, NY</p>
-    <h1 class="hero-name" id="h-home" tabindex="-1">Josiah<br>Bernard</h1>
-    <p class="hero-role">I build robots, electronics, and software end to end: <span class="hl-text">circuit boards and embedded control, AI and GPU code, and the apps people actually use.</span></p>
-    <ul class="stats" aria-label="Highlights">
-      <li><b>$20K</b><span>off-grid irrigation pilot, deployed outdoors on Governors Island</span></li>
-      <li><b>1&nbsp;mm</b><span>vision calibration accuracy on a real xArm6 workcell</span></li>
-      <li><b>50%+</b><span>more accurate answers from my RAG tutoring pipeline</span></li>
-    </ul>
-    <div class="hero-actions">
-      <button class="cta" type="button" data-goto="2">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M7 20v-4l4-6 5 2M11 10l-1-5h4"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg>
-        See my projects
-      </button>
-      <a class="ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+<main id="main">
+  <section class="tab-panel" id="tab-home" data-tab="home" aria-labelledby="h-home">
+    <div class="hero">
+      <p class="eyebrow"><span class="live" aria-hidden="true"></span>ECE @ NYU Tandon &middot; Brooklyn, NY</p>
+      <h1 class="hero-name" id="h-home" tabindex="-1">Josiah Bernard</h1>
+      <p class="hero-role">I build robots, electronics, and software end to end: <span class="hl-text">circuit boards and embedded control, AI and GPU code, and the apps people actually use.</span></p>
+      <ul class="stats" aria-label="Highlights">
+        <li><b>$20K</b><span>off-grid irrigation pilot, deployed outdoors on Governors Island</span></li>
+        <li><b>1&nbsp;mm</b><span>vision calibration accuracy on a real xArm6 workcell</span></li>
+        <li><b>50%+</b><span>more accurate answers from my RAG tutoring pipeline</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="cta" href="#projects">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M7 20v-4l4-6 5 2M11 10l-1-5h4"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg>
+          See my projects
+        </a>
+        <a class="ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+      <p class="quicklinks"><a href="https://github.com/JosiahSBern" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/josiah-st-bernard" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:josiahrbernard@gmail.com">josiahrbernard@gmail.com</a></p>
     </div>
-    <p class="quicklinks"><a href="https://github.com/JosiahSBern" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/josiah-st-bernard" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:josiahrbernard@gmail.com">josiahrbernard@gmail.com</a></p>
-    <p class="hint">The robot arm is the navigation: it grabs this page by its tab and swaps in the next one. Pick a stop on the rail below or use <kbd>←</kbd> <kbd>→</kbd>.</p>
-    <p class="hint">In a hurry? <button type="button" class="textbtn" data-view="quick">Quick view</button> puts everything on one page.</p>
-  </div></section>
+    <div class="sec-head"><h2>Featured projects</h2><a class="more-link" href="#projects">All projects →</a></div>
+    <ol class="q-list" id="featuredList"></ol>
+  </section>
 
-  <section class="station" id="about" aria-labelledby="h-about"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
-    <h2 id="h-about" tabindex="-1">About</h2>
-    <p class="lede">I care about code that leaves the screen and makes something physical move.</p>
-    <p>I'm an Electrical and Computer Engineering student at NYU Tandon, and I work across the whole stack of a robot: wiring and motor drivers, embedded control, navigation, perception, and the learning systems on top.</p>
-    <p>That has meant leading the hardware for an off-grid irrigation system now running as a paying customer pilot, building navigation for NYU's combat robotics team, training manipulation in NVIDIA Isaac Lab and MuJoCo, and building a robot tutor that adapts to autistic children's emotions.</p>
-    <p>I started in computer science at BMCC, graduated with honors, and spent a year as a CUNY Tech Prep Fellow mentored by Amazon engineers.</p>
+  <section class="tab-panel" id="tab-about" data-tab="about" aria-labelledby="h-about" hidden>
+    <p class="sec-id">About</p>
+    <h2 id="h-about" tabindex="-1">I care about code that leaves the screen</h2>
+    <div class="prose">
+      <p>I'm an Electrical and Computer Engineering student at NYU Tandon, and I work across the whole stack: wiring and motor drivers, embedded control, navigation and perception, and the software and AI on top.</p>
+      <p>That has meant leading the hardware for an off-grid irrigation system now running as a paying customer pilot, building navigation for NYU's competition robotics team, training manipulation in NVIDIA Isaac Lab and MuJoCo, writing CUDA kernels, and building AI tools like a retrieval-augmented C++ tutor and a robot tutor that adapts to autistic children's emotions.</p>
+      <p>I started in computer science at BMCC, graduated with honors, and spent a year as a CUNY Tech Prep Fellow mentored by Amazon engineers.</p>
+    </div>
     <dl class="facts">
       <dt>Based in</dt><dd>Brooklyn, NY</dd>
       <dt>Studying</dt><dd>B.S. Electrical &amp; Computer Engineering, NYU Tandon, expected May 2028</dd>
-      <dt>Focus</dt><dd>Robot navigation and manipulation, embedded control, GPU computing</dd>
+      <dt>Focus</dt><dd>Robotics, embedded systems, GPU computing, and AI software</dd>
       <dt>Right now</dt><dd>Controls for Ramon, NYU ARC's competition robot (ROS 2 on Jetson)</dd>
     </dl>
-    <button class="next" type="button" data-goto="2">Next stop: Projects</button>
-  </div></section>
+  </section>
 
-  <section class="station" id="projects" aria-labelledby="h-projects"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
-    <h2 id="h-projects" tabindex="-1">Projects</h2>
-    <p class="lede">From field-deployed hardware to simulation. Open a card for my role, the result, and the code; the arm will point you to it.</p>
+  <section class="tab-panel" id="tab-projects" data-tab="projects" aria-labelledby="h-projects" hidden>
+    <p class="sec-id">Projects</p>
+    <h2 id="h-projects" tabindex="-1">Things I've built</h2>
+    <p class="lede">From field-deployed hardware to simulation, GPU code, and AI apps. Featured work comes first; each one has its own page.</p>
     <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
-    <div class="fixtures" id="projectList"></div>
-    <button class="next" type="button" data-goto="3">Next stop: Experience</button>
-  </div></section>
+    <ol class="q-list" id="projectList"></ol>
+  </section>
 
-  <section class="station" id="experience" aria-labelledby="h-experience"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
-    <h2 id="h-experience" tabindex="-1">Experience</h2>
-    <p class="lede">Teams, research, and school, most recent first.</p>
-    <ol class="timeline" id="timeline"></ol>
-    <button class="next" type="button" data-goto="4">Next stop: Skills</button>
-  </div></section>
+  <section class="tab-panel" id="tab-experience" data-tab="experience" aria-labelledby="h-experience" hidden>
+    <p class="sec-id">Experience</p>
+    <h2 id="h-experience" tabindex="-1">Teams, research, and school</h2>
+    <p class="lede">Most recent first.</p>
+    <ol class="xp" id="timeline"></ol>
+  </section>
 
-  <section class="station" id="skills" aria-labelledby="h-skills"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
-    <h2 id="h-skills" tabindex="-1">Skills</h2>
-    <p class="lede">What I reach for, grouped by where it sits in a robot. Tap a group and the arm points at it.</p>
+  <section class="tab-panel" id="tab-skills" data-tab="skills" aria-labelledby="h-skills" hidden>
+    <p class="sec-id">Skills</p>
+    <h2 id="h-skills" tabindex="-1">What I reach for</h2>
+    <p class="lede">Grouped by where it sits in a build, from the circuit up to the app.</p>
     <div class="bins" id="bins"></div>
-    <button class="next" type="button" data-goto="5">Next stop: Contact</button>
-  </div></section>
+  </section>
 
-  <section class="station" id="contact" aria-labelledby="h-contact"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
-    <h2 id="h-contact" tabindex="-1">Contact</h2>
-    <p class="lede">End of the line. I'm always happy to talk about a build, an internship, or a research project.</p>
+  <section class="tab-panel" id="tab-contact" data-tab="contact" aria-labelledby="h-contact" hidden>
+    <p class="sec-id">Contact</p>
+    <h2 id="h-contact" tabindex="-1">Let's talk about a build</h2>
+    <p class="lede">I'm always happy to talk about an internship, a research project, or something you're making.</p>
     <div class="controls" id="controls"></div>
-    <button class="next" type="button" data-goto="0">Back to the start</button>
-  </div></section>
+  </section>
 </main>
 
-<main class="quick" id="quick" aria-labelledby="q-name" hidden></main>
+<footer class="foot">
+  <span>&copy; 2026 Josiah Bernard</span>
+  <span class="foot-note">On a wide screen, a robot holds this page's scrollbar.</span>
+</footer>
 
-<nav class="railnav" aria-label="Sections">
-  <ol class="rail" id="rail"></ol>
-</nav>
-
+<div class="sr-only" aria-live="polite" id="announce"></div>
 <script src="js/content.js" defer></script>
-<script src="js/robot.js" defer></script>
-<script src="js/grabber.js" defer></script>
+<script src="js/scrollbot.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

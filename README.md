@@ -1,21 +1,24 @@
 # JosiahSBern.github.io
 
-My portfolio site, live at https://josiahsbern.github.io. A robot arm built in Three.js is the navigation: it grabs each page by its tab and swaps in the next one.
+My portfolio site, live at https://josiahsbern.github.io.
 
-The header switch offers two views: **Tour** (the robot arm) and **Quick view** (everything on one scrollable page, with a clip, a one-line result, and links per project). `#quick` links straight to Quick view, and the site remembers the last choice. Quick view is the default; the tour opens when the visitor picked it before or the link points at a section, and Three.js loads only then. Switching views sends a small robot arm (`js/grabber.js`) to drag the slider; `?arm=industrial` or `?arm=prosthetic` picks its gripper.
+The site is one page with section tabs (About, Projects, Experience, Skills, Contact). Each tab has its own link (`#projects`, `#contact`, ...), so the back button and old links like `/about` work. The three featured projects also have their own pages in a research-page format.
+
+On a wide screen with a mouse, a small robot arm rides a rail beside a custom scrollbar and holds its handle: scroll, and the hand moves the handle while the base slides along to keep up. `?arm=industrial` or `?arm=prosthetic` picks its gripper.
 
 ## Structure
 
 ```
-index.html        page layout and section markup
+index.html        page layout: header tabs and one section per tab
+project.html      one page per featured project (project.html?p=<slug>)
 css/style.css     all styles
 js/content.js     projects, experience, skills, and contact info
-js/robot.js       the arm: inverse kinematics, joint servo model, grab sequences
-js/main.js        rendering, navigation, lazy-loading Three.js
-project.html      one page per featured project (project.html?p=<slug>), rendered by js/project.js
-about.html ...    short URLs (/about, /projects, ...) that open the site at that section
-images/           project photos and GIFs
+js/main.js        renders content.js and switches tabs
+js/project.js     renders a project page
+js/scrollbot.js   the robot that holds the scrollbar
+about.html ...    short URLs (/about, /projects, ...) that open the site at that tab
+images/           project videos, posters, and the BARS poster
 resume.pdf
 ```
 
-To update the site's text, edit `js/content.js`. Each project's `result` is its one-line Quick view summary; `media.caption`, `media.loop` and `media.thumb` control its clip.
+To update the site's text, edit `js/content.js`. Each project's `result` is its one-line summary; `media.caption`, `media.loop` and `media.thumb` control its clip, and `slug` gives it a project page.

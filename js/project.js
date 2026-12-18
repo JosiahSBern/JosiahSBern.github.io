@@ -11,7 +11,7 @@ if (i < 0){
   document.title = "Project not found | " + PROFILE.name;
   root.innerHTML = `<div class="pp-wrap"><h1 class="pp-title">Project not found</h1>
     <p class="pp-sub">That link doesn't match a project page. Every project is listed in Quick view.</p>
-    <p class="q-actions"><a class="q-page" href="index.html#quick">See all projects →</a></p></div>`;
+    <p class="q-actions"><a class="q-page" href="index.html#projects">See all projects →</a></p></div>`;
   return;
 }
 
@@ -28,7 +28,7 @@ const media = m && m.type === "video"
 
 root.innerHTML = `<article class="pp-wrap">
   <p class="station-id">Project ${String(i+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")} · ${esc(CATS[p.cat])}</p>
-  <h1 class="pp-title" tabindex="-1" style="view-transition-name:pp-${esc(p.slug)}">${esc(p.name)}</h1>
+  <h1 class="pp-title" tabindex="-1">${esc(p.name)}</h1>
   <p class="pp-sub">${esc(p.summary)}</p>
   ${(p.links||[]).length ? `<p class="q-actions pp-links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
   <figure class="pp-media">${media}${m && m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>
@@ -42,7 +42,8 @@ root.innerHTML = `<article class="pp-wrap">
     <a href="project.html?p=${esc(prev.slug)}"><small>← Previous</small>${esc(prev.name)}</a>
     <a href="project.html?p=${esc(next.slug)}"><small>Next →</small>${esc(next.name)}</a>
   </nav>
-  <p class="pp-back"><a href="index.html#quick">All projects</a> · <a href="index.html#projects">Robot tour</a> · <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>
+  <p class="pp-back"><a href="index.html#projects">All projects</a> · <a href="index.html#contact">Contact</a> · <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></p>
 </article>`;
 root.querySelectorAll(".pp-wrap > *").forEach((el, k) => el.style.setProperty("--i", Math.min(k, 8)));
+if (window.attachScrollbot) attachScrollbot(null);
 })();
