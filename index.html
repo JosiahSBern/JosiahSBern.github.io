@@ -23,8 +23,12 @@
 <header class="top">
   <a class="brand" href="#home" data-goto="0"><b>Josiah St. Bernard</b><span>Robotics, Embedded Systems &amp; Software Developer</span></a>
   <div class="toggles">
+    <div class="viewswitch" role="group" aria-label="Choose a view">
+      <button type="button" data-view="tour" aria-pressed="true">Tour</button>
+      <button type="button" data-view="quick" aria-pressed="false">Quick<span class="lg"> view</span></button>
+    </div>
     <a class="toggle resume-link" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <button class="toggle" id="travelToggle" type="button" aria-pressed="true" title="Turn off to switch pages instantly">Robot<span class="lg"> animation</span></button>
+    <button class="toggle" id="travelToggle" type="button" aria-pressed="true" title="Turn off to switch pages instantly"><span>Robot<span class="lg"> animation</span></span></button>
   </div>
 </header>
 
@@ -55,6 +59,7 @@
     </div>
     <p class="quicklinks"><a href="https://github.com/JosiahSBern" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/josiah-st-bernard" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:josiahrbernard@gmail.com">josiahrbernard@gmail.com</a></p>
     <p class="hint">The robot arm is the navigation: it grabs this page by its tab and swaps in the next one. Pick a stop on the rail below or use <kbd>←</kbd> <kbd>→</kbd>.</p>
+    <p class="hint">In a hurry? <button type="button" class="textbtn" data-view="quick">Quick view</button> puts everything on one page.</p>
   </div></section>
 
   <section class="station" id="about" aria-labelledby="h-about"><span class="grab-tab" aria-hidden="true"></span><div class="scroll">
@@ -67,7 +72,7 @@
       <dt>Based in</dt><dd>Brooklyn, NY</dd>
       <dt>Studying</dt><dd>B.S. Electrical &amp; Computer Engineering, NYU Tandon, expected May 2028</dd>
       <dt>Focus</dt><dd>Robot navigation and manipulation, embedded control, GPU computing</dd>
-      <dt>Right now</dt><dd>Controls on NYU ARC Robotics (ROS 2 + Nav2 on Jetson)</dd>
+      <dt>Right now</dt><dd>Controls for Ramon, NYU ARC's competition robot (ROS 2 on Jetson)</dd>
     </dl>
     <button class="next" type="button" data-goto="2">Next stop: Projects</button>
   </div></section>
@@ -101,6 +106,8 @@
     <button class="next" type="button" data-goto="0">Back to the start</button>
   </div></section>
 </main>
+
+<main class="quick" id="quick" aria-labelledby="q-name" hidden></main>
 
 <nav class="railnav" aria-label="Sections">
   <ol class="rail" id="rail"></ol>

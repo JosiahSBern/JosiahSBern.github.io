@@ -24,10 +24,10 @@ $("#projectList").innerHTML = PROJECTS.map((p,i)=>`
   <div class="fixture-body" id="pb-${i}" hidden>
     ${p.media ? `<figure class="media">${p.media.type==="video"
       ? `<video src="${esc(p.media.src)}"${p.media.poster ? ` poster="${esc(p.media.poster)}"` : ""} controls preload="${p.media.poster ? "none" : "metadata"}" playsinline></video>`
-      : `<img src="${esc(p.media.src)}" alt="${esc(p.media.alt||"")}" loading="lazy">`}</figure>` : ""}
+      : `<img src="${esc(p.media.src)}" alt="${esc(p.media.alt||"")}" loading="lazy">`}${p.media.caption ? `<figcaption>${esc(p.media.caption)}</figcaption>` : ""}</figure>` : ""}
     <dl class="spec">
-      ${[["About",p.about],["My role",p.role],["Highlight",p.highlight]].filter(([,v])=>v)
-        .map(([k,v])=>`<div${k==="Highlight"?' class="hl"':""}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
+      ${[["About",p.about],["My role",p.role],["Highlight",p.highlight],["Status",p.status]].filter(([,v])=>v)
+        .map(([k,v])=>`<div${k==="Highlight"?' class="hl"':k==="Status"?' class="st"':""}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
       <div><dt>Built with</dt><dd><ul class="tags">${p.tech.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></dd></div>
     </dl>
     ${p.links && p.links.length ? `<p class="links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
@@ -58,6 +58,59 @@ const contactItems = [
 ];
 $("#controls").innerHTML = contactItems.map(([k,v,h])=>`<a class="ctl" href="${esc(h)}"${h.startsWith("http")?' target="_blank" rel="noopener"':""}><span class="btn" aria-hidden="true"></span><span><b>${k}</b><small>${esc(v)}</small></span></a>`).join("");
 
+/* ============ Quick view: everything on one page ============ */
+const clipFor = p => {
+  const m = p.media;
+  const t = m && m.thumb, crop = t ? ` class="cropped" style="width:${(t.srcW/t.w*100).toFixed(2)}%;left:${(-t.x/t.w*100).toFixed(2)}%;top:${(-t.y/(t.w*10/16)*100).toFixed(2)}%"` : "";
+  if (m && m.type === "video") return m.loop
+    ? `<video${crop} src="${esc(m.src)}" poster="${esc(m.poster||"")}" muted loop playsinline preload="none" data-autoplay aria-label="${esc(m.caption||p.name)}"></video>`
+    : `<video src="${esc(m.src)}" poster="${esc(m.poster||"")}" controls playsinline preload="none" aria-label="${esc(m.caption||p.name)}"></video>`;
+  if (m) return `<img src="${esc(m.src)}" alt="${esc(m.alt||"")}" loading="lazy">`;
+  return `<div class="q-ph" aria-hidden="true"><span>${esc(CATS[p.cat])}</span><b>${esc(p.tech[0])}</b></div>`;
+};
+$("#quick").innerHTML = `<div class="q-wrap">
+  <header class="q-intro">
+    <p class="eyebrow"><span class="live" aria-hidden="true"></span>ECE @ NYU Tandon &middot; Brooklyn, NY</p>
+    <h1 class="q-name" id="q-name" tabindex="-1">${esc(PROFILE.name)}</h1>
+    <p class="hero-role">I build robots end to end: <span class="hl-text">circuits, control code, and the software that decides what they do next.</span></p>
+    ${$(".station-home .stats").outerHTML}
+    ${$(".station-home .quicklinks").outerHTML.replace('class="quicklinks"','class="quicklinks q-links-top"').replace("<a ", `<a href="${esc(PROFILE.resume)}" target="_blank" rel="noopener">Resume (PDF)</a><a `)}
+    <p class="q-tourhint"><button type="button" class="textbtn" data-view="tour">Take the robot tour instead</button></p>
+  </header>
+  <section class="q-sec" aria-labelledby="q-projects">
+    <h2 id="q-projects">Projects</h2>
+    <ol class="q-list">${PROJECTS.map(p=>`
+      <li class="q-item">
+        <div class="q-clip">${clipFor(p)}</div>
+        <div class="q-text">
+          <h3>${esc(p.name)}</h3>
+          <p class="q-meta">${esc(CATS[p.cat])}${p.featured ? ' &middot; <span class="q-feat">Featured</span>' : ""}</p>
+          <p class="q-result">${esc(p.result || p.summary)}</p>
+          ${p.status ? `<p class="q-status">${esc(p.status)}</p>` : ""}
+          <p class="q-actions">${(p.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>
+          <details class="q-more"><summary>Details</summary>
+            ${[["About",p.about],["My role",p.role],["Highlight",p.highlight]].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}.</b> ${esc(v)}</p>`).join("")}
+            ${p.media && p.media.caption ? `<p><b>Clip.</b> ${esc(p.media.caption)}</p>` : ""}
+            <ul class="tags">${p.tech.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+          </details>
+        </div>
+      </li>`).join("")}
+    </ol>
+  </section>
+  <section class="q-sec" aria-labelledby="q-exp">
+    <h2 id="q-exp">Experience</h2>
+    <ol class="q-exp">${EXPERIENCE.map(e=>`<li><div class="q-exp-head"><h3>${esc(e.org)}${e.now ? ' <span class="now-badge">Now</span>' : ""}</h3><span>${esc(e.when)}</span></div><p class="q-role">${esc(e.role)}</p><p>${esc(e.body)}</p></li>`).join("")}</ol>
+  </section>
+  <section class="q-sec" aria-labelledby="q-skills">
+    <h2 id="q-skills">Skills</h2>
+    <dl class="q-skills">${SKILLS.map(b=>`<div><dt>${esc(b.name)}</dt><dd>${b.items.map(esc).join(" &middot; ")}</dd></div>`).join("")}</dl>
+  </section>
+  <section class="q-sec" aria-labelledby="q-contact">
+    <h2 id="q-contact">Contact</h2>
+    <div class="controls">${$("#controls").innerHTML}</div>
+  </section>
+</div>`;
+
 /* ============ Navigation state ============ */
 const sections = STATIONS.map(s => document.getElementById(s.id));
 const stops = $$(".stop");
@@ -70,6 +123,7 @@ let busy = false, queued = null;
 const TRAVEL_SPEED = 2.4; // how much faster than real time the arm moves between stops
 window.__timeScale = 1;
 
+let view = "tour";
 function indexFromHash(){ const i = STATIONS.findIndex(s => "#"+s.id === location.hash); return i < 0 ? 0 : i; }
 function setStatus(t){ statusEl.textContent = t; }
 
@@ -138,15 +192,21 @@ async function goTo(i, {push=true} = {}){
 }
 
 document.addEventListener("click", e => {
+  const vb = e.target.closest("[data-view]");
+  if (vb){ setView(vb.dataset.view); return; }
   const g = e.target.closest("[data-goto]");
   if (!g) return;
   e.preventDefault();
   goTo(+g.dataset.goto);
 });
-window.addEventListener("popstate", () => goTo(indexFromHash(), {push:false}));
+window.addEventListener("popstate", () => {
+  if (location.hash === "#quick"){ setView("quick", {push:false}); return; }
+  if (view === "quick") setView("tour", {push:false});
+  goTo(indexFromHash(), {push:false});
+});
 document.addEventListener("keydown", e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.target.closest("input,textarea,select,[contenteditable]")) return;
+  if (view === "quick" || e.target.closest("input,textarea,select,[contenteditable]")) return;
   const base = busy && queued !== null ? queued : current;
   if (e.key === "ArrowRight") { e.preventDefault(); goTo(Math.min(STATIONS.length-1, base + 1)); }
   if (e.key === "ArrowLeft")  { e.preventDefault(); goTo(Math.max(0, base - 1)); }
@@ -210,11 +270,52 @@ function collapseAll(){
   if (robot) robot.clearPoint();
 }
 
+/* Tour <-> Quick view */
+const quickEl = $("#quick");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const clipObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => entries.forEach(en => {
+  const v = en.target;
+  if (en.isIntersecting && view === "quick" && !reduceMotion.matches) v.play().catch(() => { v.controls = true; });
+  else v.pause();
+}), {root: quickEl, threshold: .4}) : null;
+$$("video[data-autoplay]", quickEl).forEach(v => { if (clipObserver && !reduceMotion.matches) clipObserver.observe(v); else v.controls = true; });
+
+function setView(v, {push=true} = {}){
+  if (v === view) return;
+  if (busy && v === "quick") { queued = null; }
+  view = v;
+  const quick = v === "quick";
+  document.documentElement.classList.toggle("quick-on", quick);
+  quickEl.hidden = !quick;
+  $("#panels").inert = quick; $(".railnav").inert = quick;
+  $$(".viewswitch [data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  if (robot) robot.setPaused(quick);
+  try { localStorage.setItem("view", v); } catch(e){}
+  if (quick){
+    collapseAll();
+    $$("video", $("#panels")).forEach(x => x.pause());
+    if (push) history.pushState(null, "", "#quick");
+    quickEl.scrollTop = 0;
+    $("#q-name").focus({preventScroll:true});
+    announceEl.textContent = "Quick view";
+  } else {
+    $$("video", quickEl).forEach(x => x.pause());
+    if (push) history.pushState(null, "", "#"+STATIONS[current].id);
+    showPanel(current, true);
+    requestAnimationFrame(() => { measureRail(); placeCarriage(current); });
+    announceEl.textContent = "Robot tour, now at " + STATIONS[current].label;
+  }
+}
+
 /* ============ Initial state ============ */
 setNav(current);
 showPanel(current, false);
 setStatus("Now at " + STATIONS[current].label);
 requestAnimationFrame(() => { measureRail(); placeCarriage(current); });
+{
+  let saved = null; try { saved = localStorage.getItem("view"); } catch(e){}
+  if (location.hash === "#quick" || (!location.hash && saved === "quick")) setView("quick", {push:false});
+}
 window.addEventListener("resize", () => { measureRail(); placeCarriage(robot ? robot.railPos() : current); });
 
 
@@ -238,7 +339,7 @@ sc.async = true;
 sc.onload = () => {
   const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]) : Promise.resolve();
   ready.then(() => {
-    try { robot = buildRobot(window.THREE, App); document.documentElement.classList.add("robot-on"); }
+    try { robot = buildRobot(window.THREE, App); document.documentElement.classList.add("robot-on"); robot.setPaused(view === "quick"); }
     catch(err){ console.error(err); fallback(); }
   });
 };

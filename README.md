@@ -2,6 +2,8 @@
 
 My portfolio site, live at https://josiahsbern.github.io. A robot arm built in Three.js is the navigation: it grabs each page by its tab and swaps in the next one.
 
+The header switch offers two views: **Tour** (the robot arm) and **Quick view** (everything on one scrollable page, with a clip, a one-line result, and links per project). `#quick` links straight to Quick view, and the site remembers the last choice.
+
 ## Structure
 
 ```
@@ -15,4 +17,4 @@ images/           project photos and GIFs
 resume.pdf
 ```
 
-To update the site's text, edit `js/content.js`.
+To update the site's text, edit `js/content.js`. Each project's `result` is its one-line Quick view summary; `media.caption`, `media.loop` and `media.thumb` control its clip.

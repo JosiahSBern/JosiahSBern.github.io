@@ -343,9 +343,10 @@ function buildRobot(THREE, App){
   window.addEventListener("resize", resize);
 
   const els = [0,1,2,3,4].map(i => $("#j"+i)), railEl = $("#railPos"), gripEl = $("#gripState");
-  let last = performance.now(), frame = 0, camOff = 0, time = 0;
+  let last = performance.now(), frame = 0, camOff = 0, time = 0, paused = false;
   function loop(now){
     requestAnimationFrame(loop);
+    if (paused){ last = now; return; }   // Quick view hides the scene; skip the work
     const rdt = Math.min((now - last)/1000, 1/20); last = now;
     const dt = rdt * window.__timeScale; time += rdt;
 
@@ -398,6 +399,7 @@ function buildRobot(THREE, App){
   return {
     transport, snapTo, pointAt, clearPoint,
     railPos: () => -trackX / SPACING,
+    setPaused(p){ paused = p; if (p) clearPoint(); },
     setMotion(on){ motionOn = on; if (!on && !App.busy) snapTo(App.current); }
   };
 }
