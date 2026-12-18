@@ -31,12 +31,12 @@ function buildRobot(THREE, App){
   Object.assign(key.shadow.camera, {left:-7,right:7,top:7,bottom:-7,near:1,far:30});
   key.shadow.bias = -.0006;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xa56bff, .8); rim.position.set(-6, 4, -5); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0x7c3aed, .8); rim.position.set(-6, 4, -5); scene.add(rim);
 
   const M = (o) => new THREE.MeshStandardMaterial(o);
   const paint = M({color:0x141218, roughness:.3, metalness:.35});
   const dark = M({color:0x2a2633, roughness:.45, metalness:.5});
-  const trim = M({color:0x6a3fd0, roughness:.4, metalness:.2, emissive:0x2a1060, emissiveIntensity:.5});
+  const trim = M({color:0x5b21b6, roughness:.4, metalness:.2, emissive:0x220a52, emissiveIntensity:.5});
   const steel = M({color:0x5b5469, roughness:.36, metalness:.55});
   const rubber = M({color:0x0d0b11, roughness:.9});
 
@@ -47,15 +47,8 @@ function buildRobot(THREE, App){
 
   /* Track: floor, rail and station plates slide past the arm */
   const track = new THREE.Group(); scene.add(track);
-  const gc = document.createElement("canvas"); gc.width = gc.height = 128;
-  const gx = gc.getContext("2d");
-  gx.fillStyle = "#0e0c13"; gx.fillRect(0,0,128,128);
-  gx.strokeStyle = "#261d36"; gx.lineWidth = 2; gx.strokeRect(0,0,128,128);
-  gx.strokeStyle = "#17121f"; gx.lineWidth = 1; gx.beginPath(); gx.moveTo(64,0); gx.lineTo(64,128); gx.moveTo(0,64); gx.lineTo(128,64); gx.stroke();
-  const gridTex = new THREE.CanvasTexture(gc);
-  gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(80, 20);
-  gridTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const floor = mesh(new THREE.PlaneGeometry(160, 40), M({map:gridTex, roughness:.92, metalness:0}), false);
+  // plain dark floor (no grid lines); it still catches the arm's shadow
+  const floor = mesh(new THREE.PlaneGeometry(160, 40), M({color:0x0f0c15, roughness:.78, metalness:.08}), false);
   floor.rotation.x = -PI/2; floor.position.x = 22; track.add(floor);
 
   [-.36, .36].forEach(z => { const r = mesh(new THREE.BoxGeometry(160, .07, .09), steel); r.position.set(22, .085, z); track.add(r); });
@@ -69,7 +62,7 @@ function buildRobot(THREE, App){
     const x = c.getContext("2d");
     x.fillStyle = "#15111d"; x.fillRect(0,0,1024,320);
     x.save(); x.beginPath(); x.rect(0,0,70,320); x.clip();
-    for (let i=-4;i<16;i++){ x.fillStyle = i%2 ? "#a56bff" : "#15111d"; x.beginPath(); x.moveTo(0, i*40); x.lineTo(70, i*40-40); x.lineTo(70, i*40); x.lineTo(0, i*40+40); x.fill(); }
+    for (let i=-4;i<16;i++){ x.fillStyle = i%2 ? "#7c3aed" : "#15111d"; x.beginPath(); x.moveTo(0, i*40); x.lineTo(70, i*40-40); x.lineTo(70, i*40); x.lineTo(0, i*40+40); x.fill(); }
     x.restore();
     x.fillStyle = "#eeeaf6"; x.font = "800 150px Archivo, Arial, sans-serif"; x.textBaseline = "middle";
     x.fillText(label, 120, 170);
@@ -107,7 +100,7 @@ function buildRobot(THREE, App){
     rollG.add(f); f.userData.s = s; return f;
   });
   const tip = new THREE.Object3D(); tip.position.x = TIP; rollG.add(tip);
-  const tipLight = new THREE.PointLight(0xb98aff, .7, 3); tipLight.position.x = TIP; rollG.add(tipLight);
+  const tipLight = new THREE.PointLight(0x9b6ef2, .7, 3); tipLight.position.x = TIP; rollG.add(tipLight);
 
   /* Kinematics */
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
