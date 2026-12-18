@@ -4,7 +4,7 @@ My portfolio site, live at https://josiahsbern.github.io.
 
 The site is one page with section tabs (About, Projects, Experience, Skills, Contact). Each tab has its own link (`#projects`, `#contact`, ...), so the back button and old links like `/about` work. The three featured projects also have their own pages in a research-page format.
 
-On a wide screen with a mouse, a small robot arm rides a rail beside a custom scrollbar and holds its handle: scroll, and the hand moves the handle while the base slides along to keep up. `?arm=industrial` or `?arm=prosthetic` picks its gripper.
+On a wide screen with a mouse, a small industrial robot arm rides a rail beside a custom scrollbar and holds its handle: scroll, and the gripper moves the handle while the base slides along to keep up.
 
 ## Structure
 
