@@ -418,3 +418,20 @@ html.js .reveal.in{opacity:1;transform:none;transition:opacity .6s var(--ease),t
 .pp-gallery img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--steel);background:#000}
 .pp-gallery figcaption{margin-top:8px;font-size:13.5px;color:var(--muted)}
 .feat-media > img,.pcard-media > img{object-fit:cover}
+.pp-gallery figure:only-child{max-width:720px;justify-self:center;width:100%}
+.pp-gallery figure:only-child img{aspect-ratio:auto}
+
+/* Cleaner, slightly smaller media: one frame style everywhere */
+.pcard-media,.feat-card .feat-media{aspect-ratio:16/9}
+.pcard-media,.feat-media,.pp-media video,.pp-media img,.pp-art,.pp-gallery img{border-radius:12px}
+.pcard-media{border-color:rgba(155,110,242,.14);box-shadow:0 18px 40px -26px rgba(0,0,0,.9)}
+.pcard-media::after,.feat-card .feat-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+.feat-card .feat-media{border-radius:0}
+.feat-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.feat-main .feat-media{min-height:320px;border-radius:0}
+.pp-media video,.pp-media img{max-width:min(100%,600px);max-height:min(48vh,440px);box-shadow:0 20px 44px -26px rgba(0,0,0,.9)}
+.pp-art{max-height:340px;aspect-ratio:16/9}
+.pp-gallery img{aspect-ratio:16/9}
+.pgrid{gap:52px 36px}
+.pcard-title{margin-top:16px}
+.pcard-media img[src*="cuda_"],.feat-media img[src*="cuda_"]{object-position:top}

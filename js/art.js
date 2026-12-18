@@ -1,13 +1,13 @@
 /* art.js: drawn technical illustrations for projects that don't have a photo or video yet.
-   projectArt(p) returns an SVG string (320x200) for p.art, in the site's colors.
+   projectArt(p) returns a 16:9 SVG string (drawing area 320x200, padded at the sides) for p.art, in the site's colors.
    They illustrate what each project does; none of them plot real results. */
 function projectArt(p){
   let seed = [...(p.art || p.name)].reduce((a, c) => a + c.charCodeAt(0), 7);
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const uid = "a" + Math.floor(rnd() * 1e9).toString(36);
-  const wrap = (inner, label) => `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="${label}"><defs>
+  const wrap = (inner, label) => `<svg class="art" viewBox="-18 0 356 200" role="img" aria-label="${label}"><defs>
       <radialGradient id="${uid}g" cx=".85" cy=".1" r=".9"><stop offset="0" stop-color="#7c3aed" stop-opacity=".32"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
-    </defs><rect width="320" height="200" class="art-bg"/><rect width="320" height="200" fill="url(#${uid}g)"/>${inner}</svg>`;
+    </defs><rect x="-18" width="356" height="200" class="art-bg"/><rect x="-18" width="356" height="200" fill="url(#${uid}g)"/>${inner}</svg>`;
   const txt = (x, y, s, cls = "a-txt", anchor = "start") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${s}</text>`;
 
   const ART = {

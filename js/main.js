@@ -59,7 +59,7 @@ $("#projectGrid").innerHTML = SHOWN.map((p, i) => `
     <h3 class="pcard-title">${title(p)}</h3>
     <p class="pcard-sum">${esc(p.summary)}</p>
     ${p.status ? `<p class="feat-status">${esc(p.status)}</p>` : ""}
-    ${bullets(p)}${tags(p)}
+    ${bullets(p, 3)}${tags(p, 5)}
     ${p.slug || (p.links||[]).length ? buttons(p) : ""}
   </article>`).join("");
 
