@@ -30,7 +30,7 @@ $("#projectList").innerHTML = PROJECTS.map((p,i)=>`
         .map(([k,v])=>`<div${k==="Highlight"?' class="hl"':k==="Status"?' class="st"':""}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
       <div><dt>Built with</dt><dd><ul class="tags">${p.tech.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></dd></div>
     </dl>
-    ${p.links && p.links.length ? `<p class="links">${p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
+    ${p.slug || (p.links && p.links.length) ? `<p class="links">${p.slug ? `<a class="pagelink" href="project.html?p=${esc(p.slug)}">Full project page →</a>` : ""}${(p.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : ""}
   </div>
 </article>`).join("") + (PROJECTS.some(p=>!p.featured) ? `<button type="button" class="more" id="moreProjects" aria-expanded="false">More projects (${PROJECTS.filter(p=>!p.featured).length})</button>` : "");
 
@@ -83,11 +83,11 @@ $("#quick").innerHTML = `<div class="q-wrap">
       <li class="q-item">
         <div class="q-clip">${clipFor(p)}</div>
         <div class="q-text">
-          <h3>${esc(p.name)}</h3>
+          <h3>${p.slug ? `<a class="q-title" href="project.html?p=${esc(p.slug)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
           <p class="q-meta">${esc(CATS[p.cat])}${p.featured ? ' &middot; <span class="q-feat">Featured</span>' : ""}</p>
           <p class="q-result">${esc(p.result || p.summary)}</p>
           ${p.status ? `<p class="q-status">${esc(p.status)}</p>` : ""}
-          <p class="q-actions">${(p.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>
+          <p class="q-actions">${p.slug ? `<a class="q-page" href="project.html?p=${esc(p.slug)}">Project page →</a>` : ""}${(p.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>
           <details class="q-more"><summary>Details</summary>
             ${[["About",p.about],["My role",p.role],["Highlight",p.highlight]].filter(([,v])=>v).map(([k,v])=>`<p><b>${k}.</b> ${esc(v)}</p>`).join("")}
             ${p.media && p.media.caption ? `<p><b>Clip.</b> ${esc(p.media.caption)}</p>` : ""}

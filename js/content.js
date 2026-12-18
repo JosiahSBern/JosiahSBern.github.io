@@ -19,8 +19,9 @@ const CATS = { robotics:"Robotics", embedded:"Embedded", gpu:"GPU & ML", softwar
 // result: one short line shown in Quick view; falls back to summary.
 // status: optional line for work that isn't finished or field-tested yet.
 // featured: true shows the project up top; the rest go under "More projects".
+// slug: gives the project its own page at project.html?p=<slug> (research-page format).
 const PROJECTS = [
-  { name:"Off-grid smart irrigation system", cat:"embedded", featured:true,
+  { name:"Off-grid smart irrigation system", cat:"embedded", featured:true, slug:"irrigation",
     summary:"Solar-powered irrigation, deployed on Governors Island",
     result:"$20K paying pilot, deployed outdoors on Governors Island",
     about:"A solar-powered, off-grid irrigation controller: a Raspberry Pi 4 drives solenoid valves through relay control logic, and a Flask web server lets growers monitor and run watering remotely.",
@@ -30,7 +31,7 @@ const PROJECTS = [
     media:{type:"video", src:"images/irrigation_system.mp4", poster:"images/irrigation_poster.jpg"},
     links:[]
   },
-  { name:"Natural-language pick and place", cat:"robotics", featured:true,
+  { name:"Natural-language pick and place", cat:"robotics", featured:true, slug:"pick-and-place",
     summary:"Tell a robot arm where the cube goes, and it goes there",
     result:"Every route worked on the real workcell; cube position predicted to within 1 mm",
     about:"A robot arm with a wrist camera and suction gripper that finds a cube with computer vision, plans a collision-free path, and places it on a ring, in a box, or sideways into a wall shelf, all from spoken or typed commands.",
@@ -38,7 +39,7 @@ const PROJECTS = [
     highlight:"Every route worked on the real workcell from plain-English commands, and the camera-sweep calibration predicted the cube's position to within 1 mm.",
     tech:["Viam","Python","xArm6","RealSense D435","Computer vision","Motion planning","Speech recognition"],
     links:[{label:"Code (team repo)", href:"https://github.com/Wafleem/viam-natural-lang-pick-place"}] },
-  { name:"Mission goals for NYU ARC's robot Ramon", cat:"robotics", featured:true,
+  { name:"Mission goals for NYU ARC's robot Ramon", cat:"robotics", featured:true, slug:"ramon-mission-goals",
     summary:"Click-to-set mission waypoints and nav startup for a competition robot",
     result:"Click-to-set mission goals with wall checks, demoed in sim at the Dec 10 Controls final",
     about:"My Fall 2026 controls work on Ramon, NYU ARC's competition robot: boot-time startup for its Odin1 navigation stack on an NVIDIA Jetson, a Foxglove tool for setting mission goals on the map, and the mission logic that decides where the robot goes.",
